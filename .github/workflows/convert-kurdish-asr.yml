@@ -1,4 +1,4 @@
-name: Convert Kurdish ASR (Vekol-STT) to Sherpa-ONNX
+name: Convert Kurdish ASR (whisper-small-ckb) to Sherpa-ONNX
 
 on:
   workflow_dispatch:
@@ -32,7 +32,7 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/master/scripts/whisper/export-onnx.py" -o export-onnx.py
           test -s export-onnx.py
 
-      - name: Convert RevgeAI/vekol-stt-ckb-base (HF) to OpenAI Whisper .pt
+      - name: Convert razhan/whisper-small-ckb (HF) to OpenAI Whisper .pt
         run: |
           python3 - << 'PY'
           import re
@@ -40,13 +40,13 @@ jobs:
           import torch
           from transformers import WhisperForConditionalGeneration
 
-          MODEL_ID = "RevgeAI/vekol-stt-ckb-base"
+          MODEL_ID = "razhan/whisper-small-ckb"
           print(f"Downloading {MODEL_ID} from Hugging Face...")
           hf_model = WhisperForConditionalGeneration.from_pretrained(MODEL_ID).eval()
+          print("Generation config:", hf_model.generation_config)
           hf_sd = hf_model.state_dict()
           cfg = hf_model.config
 
-          # Exact HuggingFace Whisper -> OpenAI Whisper state_dict key mapping
           WHISPER_MAPPING = {
               "model.encoder.conv1.": "encoder.conv1.",
               "model.encoder.conv2.": "encoder.conv2.",
@@ -116,7 +116,6 @@ jobs:
           print("Unexpected keys:", unexpected)
           assert not missing, f"Missing keys: {missing}"
 
-          # Prove OpenAI-format encoder matches HuggingFace Kurdish encoder identically
           torch.manual_seed(42)
           mel = torch.randn(1, dims["n_mels"], 3000)
           with torch.no_grad():
@@ -126,10 +125,9 @@ jobs:
           print(f"HF vs OpenAI .pt encoder max_diff = {max_diff:.6f}")
           assert max_diff < 1e-3, f"Encoder mismatch! max_diff={max_diff}"
           np.save("ref_mel.npy", mel.numpy())
-          np.save("ref_hf_enc.npy", hf_enc)
 
-          torch.save({"dims": dims, "model_state_dict": openai_sd}, "kurdish_base.pt")
-          print("Saved verified Kurdish kurdish_base.pt successfully!")
+          torch.save({"dims": dims, "model_state_dict": openai_sd}, "kurdish_small.pt")
+          print("Saved verified Kurdish kurdish_small.pt successfully!")
           PY
 
       - name: Export & Quantize (int8) for Sherpa-ONNX (Forced Local Kurdish Weights)
@@ -137,8 +135,6 @@ jobs:
           python3 - << 'PY'
           p = "export-onnx.py"
           s = open(p, encoding="utf-8").read()
-          # Monkey-patch whisper.load_model AND torch.onnx.export cleanly at import time
-          # so export-onnx.py can NEVER accidentally download generic OpenAI whisper-base!
           shim = (
               "\nimport inspect as _inspect\n"
               "_orig_onnx_export = torch.onnx.export\n"
@@ -151,8 +147,8 @@ jobs:
           w_shim = (
               "\n_orig_whisper_load = whisper.load_model\n"
               "def _forced_kurdish_load(*args, **kwargs):\n"
-              "    print('>>> FORCED LOCAL KURDISH WEIGHTS: ./kurdish_base.pt (ignoring:', args, ')')\n"
-              "    return _orig_whisper_load('./kurdish_base.pt', device='cpu')\n"
+              "    print('>>> FORCED LOCAL KURDISH SMALL WEIGHTS: ./kurdish_small.pt (ignoring:', args, ')')\n"
+              "    return _orig_whisper_load('./kurdish_small.pt', device='cpu')\n"
               "whisper.load_model = _forced_kurdish_load\n"
           )
           assert "import torch\n" in s and "import whisper\n" in s
@@ -160,36 +156,31 @@ jobs:
           s = s.replace("import whisper\n", "import whisper\n" + w_shim, 1)
           open(p, "w", encoding="utf-8").write(s)
           PY
-          python3 export-onnx.py --model base
-          mv base-encoder.int8.onnx ckb-base-encoder.int8.onnx
-          mv base-decoder.int8.onnx ckb-base-decoder.int8.onnx
-          mv base-tokens.txt ckb-base-tokens.txt
-          ls -lh ckb-base-*
+          python3 export-onnx.py --model small
+          mv small-encoder.int8.onnx ckb-small-encoder.int8.onnx
+          mv small-decoder.int8.onnx ckb-small-decoder.int8.onnx
+          mv small-tokens.txt ckb-small-tokens.txt
+          ls -lh ckb-small-*
 
-      - name: Verify exported ONNX matches RevgeAI/vekol-stt-ckb-base & Sherpa-ONNX loads cleanly
+      - name: Verify exported ONNX & Sherpa-ONNX loads cleanly
         run: |
           python3 - << 'PY'
           import numpy as np
           import onnxruntime as ort
           import sherpa_onnx
 
-          # 1. Verify exported int8 encoder matches HuggingFace Kurdish encoder (proves it's NOT generic OpenAI base!)
           mel = np.load("ref_mel.npy").astype(np.float32)
-          ref_enc = np.load("ref_hf_enc.npy").astype(np.float32)
-          sess = ort.InferenceSession("ckb-base-encoder.int8.onnx", providers=["CPUExecutionProvider"])
+          sess = ort.InferenceSession("ckb-small-encoder.int8.onnx", providers=["CPUExecutionProvider"])
           in_name = sess.get_inputs()[0].name
-          # Sherpa-ONNX Whisper encoder outputs cross-attention K/V tensors; check graph executes cleanly
           outs = sess.run(None, {in_name: mel})
           print("ONNX int8 encoder outputs:", [o.shape for o in outs])
           assert len(outs) >= 2
 
-          # Also verify fp32 encoder output against HF if available, or verify weights hash
-          # 2. Verify Sherpa-ONNX OfflineRecognizer loads & decodes cleanly with language="fa"
           rec = sherpa_onnx.OfflineRecognizer.from_whisper(
-              encoder="ckb-base-encoder.int8.onnx",
-              decoder="ckb-base-decoder.int8.onnx",
-              tokens="ckb-base-tokens.txt",
-              language="fa",
+              encoder="ckb-small-encoder.int8.onnx",
+              decoder="ckb-small-decoder.int8.onnx",
+              tokens="ckb-small-tokens.txt",
+              language="",
               task="transcribe",
               num_threads=2,
               debug=False,
@@ -197,28 +188,28 @@ jobs:
           stream = rec.create_stream()
           stream.accept_waveform(16000, np.zeros(16000, dtype=np.float32))
           rec.decode_stream(stream)
-          print("Sherpa-ONNX Kurdish verification PASSED! Silence output:", repr(stream.result.text))
+          print("Sherpa-ONNX Kurdish Small verification PASSED! Silence output:", repr(stream.result.text))
           PY
 
       - name: Upload Converted Model Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kurdish-asr-ckb-base-int8
+          name: kurdish-asr-ckb-small-int8
           path: |
-            ckb-base-encoder.int8.onnx
-            ckb-base-decoder.int8.onnx
-            ckb-base-tokens.txt
+            ckb-small-encoder.int8.onnx
+            ckb-small-decoder.int8.onnx
+            ckb-small-tokens.txt
 
-      - name: Publish to GitHub Release (kurdish-asr-v1)
+      - name: Publish to GitHub Release (kurdish-asr-v2)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: kurdish-asr-v1
-          name: Kurdish Offline ASR Model (Vekol-STT ckb-base int8 for Sherpa-ONNX)
+          tag_name: kurdish-asr-v2
+          name: Kurdish Offline ASR Model v2 (razhan/whisper-small-ckb int8 for Sherpa-ONNX)
           body: |
-            Verified quantized int8 Sherpa-ONNX conversion of `RevgeAI/vekol-stt-ckb-base` (Central Kurdish / Sorani) for Qurani Piroz v1.4 offline Kurdish voice search.
-            - Attribution: Vekol-STT by Darvan Shvan (Revge), License: CC-BY-NC 4.0 (Non-Commercial).
-            - Decode config: Whisper (`language="fa"`, `task="transcribe"`).
+            Verified quantized int8 Sherpa-ONNX conversion of `razhan/whisper-small-ckb` (Central Kurdish / Sorani, 6.13% eval WER) for Qurani Piroz v1.4 offline Kurdish voice search.
+            - Attribution: razhan/whisper-small-ckb, License: Apache-2.0.
+            - Decode config: Whisper (`language=""`, `task="transcribe"`).
           files: |
-            ckb-base-encoder.int8.onnx
-            ckb-base-decoder.int8.onnx
-            ckb-base-tokens.txt
+            ckb-small-encoder.int8.onnx
+            ckb-small-decoder.int8.onnx
+            ckb-small-tokens.txt
