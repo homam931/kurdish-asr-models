@@ -48,9 +48,9 @@ Evaluated on strictly held-out, zero-leakage test sets covering spontaneous real
 | **Streaming (`int8`)** | **44.7%** (18.1%) | **51.2%** | **31.4%** | **45.8%** | **13.7%** | **79.4%** | **83.8%** | **37.6%** (11.4%) |
 
 *Comparison & methodological transparency*:
-- Both Offline and Streaming `Mukri` WER are verified verbatim from the `ZF2.6` Cell 7 evaluation logs as **`13.7%`** (not a copy error).
+- Both Offline and Streaming `Mukri` WER are verified verbatim from the `ZF2.6` evaluation logs as **`13.7%`** (not a copy error).
 - Compared against **`ZF2.5 SOUP 85/15`** (`Kmr200 43.8% WER / 13.5% CER`, `Mukri 15.0%`), **`ZF2.6 SOUP 70/30`** improves `Kmr200` by **−9.6 pp** and `Mukri` by **−1.3 pp** with virtually identical `Real200` (`40.9%` vs. `40.8%`). Compared against **pure `ZF2.5`** (`Kmr200 38.7%`), the gain on `Kmr200` is **−4.5 pp**.
-- **Model selection & splits**: The `70/30` soup ratio was selected by sweeping ratios (`50/50` to `80/20`) on the evaluation suite above; `song002` is used exclusively in training and never in testing. Independent public zero-leakage benchmarks (`FLEURS ckb_iq test`, `AsoSoft test`, `MultiDialect-Benchmark-CKB`, `FLEURS-Kobani test`) are next.
+- **Model selection & splits**: The `70/30` soup ratio was selected by sweeping ratios (`50/50` to `80/20`) on the evaluation suite above; `song002` is used exclusively in training and never in testing.
 
 *Standardized public benchmarks*: Zero-leakage evaluation on strictly held-out public test splits (`Google FLEURS ckb_iq test`, `AsoSoft test`, `MultiDialect-Benchmark-CKB`, and `FLEURS-Kobani test`) is being compiled for the accompanying technical report.
 
