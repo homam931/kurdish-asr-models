@@ -1,5 +1,6 @@
 # Homam Kurdish Voice — Offline Bilingual Kurdish ASR & TTS Models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25483498.svg)](https://doi.org/10.5281/zenodo.25483498)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Platform: Android Offline](https://img.shields.io/badge/Platform-Android%20%28100%25%20Offline%29-green.svg)]()
 [![Runtime: sherpa-onnx](https://img.shields.io/badge/Runtime-sherpa--onnx%20%2F%20ONNX%20Runtime-blue.svg)]()
@@ -101,7 +102,7 @@ If you use these models, benchmarks, or architecture in academic research, assis
   version      = {2.6.0},
   publisher    = {GitHub / Zenodo},
   url          = {https://github.com/homam931/kurdish-asr-models},
+  doi          = {10.5281/zenodo.25483498},
   license      = {CC-BY-SA-4.0}
 }
 ```
-*(Once your Zenodo DOI is minted, add `doi = {10.5281/zenodo.XXXXXXX}` to the entry above and to `CITATION.cff`.)*
