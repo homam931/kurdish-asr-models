@@ -11,7 +11,6 @@ url: "https://github.com/homam931/kurdish-asr-models"
 authors:
   - family-names: "Nazi"
     given-names: "Ayoob"
-    email: "ayoobnazi@gmail.com"
     orcid: "https://orcid.org/0000-0001-7431-8482"
 abstract: >-
   Homam Kurdish Voice provides compact, 100% offline Automatic Speech Recognition (ASR)
