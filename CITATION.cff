@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use these Kurdish ASR/TTS models or benchmarks in your research or software, please cite them as below."
 type: software
 title: "Homam Kurdish Voice: Offline Bilingual Central and Northern Kurdish ASR and TTS Models"
-version: "2.6.0"
-date-released: "2026-12-21"
-doi: "10.5281/zenodo.25483498"
+version: "2.6.1"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25483497"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/homam931/kurdish-asr-models"
 url: "https://github.com/homam931/kurdish-asr-models"
@@ -16,10 +16,12 @@ authors:
 abstract: >-
   Homam Kurdish Voice provides compact, 100% offline Automatic Speech Recognition (ASR)
   and Text-to-Speech (TTS) models for Central Kurdish (Sorani, ckb) and Northern Kurdish
-  (Kurmanji/Badini, kmr), quantized for on-device mobile inference via sherpa-onnx.
+  (Kurmanji/Badini, kmr), optimized for on-device mobile inference via sherpa-onnx.
   The flagship ZF2.6 Small SOUP 70/30 Pruned RNN-T Zipformer (~34 MB int8) unifies
-  Sorani and Kurmanji/Badini in both offline and real-time streaming modes, powering
-  accessible Android dictation, system-wide TalkBack screen reading, and offline
+  Sorani and Kurmanji/Badini in both offline and real-time streaming modes, while
+  Homam TTS v2.1 (VITS, 14 curated bilingual voices; 61.55 MB FP16 and 39.37 MB INT8,
+  trained across 204,847 cumulative steps primarily on the Homam Private Corpus) powers
+  system-wide Android TalkBack screen reading, document/web narration, and offline
   camera OCR-to-speech for blind and low-vision Kurdish users.
 keywords:
   - "Kurdish ASR"
@@ -28,6 +30,7 @@ keywords:
   - "Kurmanji"
   - "Badini"
   - "Zipformer"
+  - "VITS"
   - "sherpa-onnx"
   - "offline speech recognition"
   - "Kurdish TTS"
