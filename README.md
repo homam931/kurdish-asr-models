@@ -70,7 +70,7 @@ All public datasets were filtered, normalized, and guarded against benchmark sen
 
 ### 4.2 Supplementary Public ASR Corpora
 - **CORDI — Corpus of Dialectal Central Kurdish** (S. Ahmadi et al., LREC-COLING 2024) — `CC BY-SA 4.0` (`68,119` filtered training segments across 6 varieties; 2 films per dialect held out for testing).
-- **Mozilla Common Voice — Central Kurdish (`ckb`)** — `CC0 1.0` (`CV27 validated` in `ZF1`, with `CV22 test` speakers, clip paths, and sentences strictly excluded; `12.0 h` `CV28 ckb` in `ZF2.5`).
+- **Mozilla Common Voice 27.0 — Central Kurdish (`ckb`)** — `CC0 1.0` (`CV27 validated` in `ZF1`, with `CV22 test` speakers, clip paths, and sentences strictly excluded).
 - **Mozilla Common Voice 28.0 — Kurmanji (`kmr`)** — `CC0 1.0` (`24,571` training clips / `28.41 h` across `302` speakers in `ZF2.6`, transliterated Hawar Latin → Arabic-Kurdish; `test.tsv` strictly held out).
 - **FLEURS-Kobani (`aranemini/northern-kurdish-fleurs`)** — `CC BY 4.0` (`train + validation` splits only: `3,383` clips / `11.33 h`; `test` split strictly held out).
 - **Google FLEURS (`ckb_iq`)** — `CC BY 4.0` (`train + dev` splits only in `ZF1`: `2,613` filtered clips; `test` split never used in training).
