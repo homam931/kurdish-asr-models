@@ -37,7 +37,7 @@ Developed by **Ayoob Nazi** ([ORCID: `0000-0001-7431-8482`](https://orcid.org/00
 | **Homam Zipformer v2.6 Small (SOUP 70/30)** | `Kurdish_ASR_zipformer_v2_2` *(kept for app compatibility)* | Pruned RNN-T Zipformer (`icefall`) | `sherpa-onnx` `int8` (`34.03 MB` offline / `28.96 MB` streaming) | Sorani (`ckb`) + Kurmanji/Badini (`kmr`) | `CC BY-SA 4.0` |
 | **Homam Whisper Base S50 v2 (SOUP 50/50)** | `Kurdish_ASR_s50v2` | Pruned Whisper Base (`1,132`-tok vocab) | `sherpa-onnx` `int8` (`55.87 MB`) | Sorani (`ckb`) | `CC BY-SA 4.0` |
 | **Homam TTS v2.1 (14 Curated Voices)** | `Kurdish_TTS_v2` | VITS (Coqui TTS → ONNX) | `sherpa-onnx` FP16 (`61.55 MB`) / INT8 (`39.37 MB`) | Sorani (`ckb`) + Badini/Kurmanji (`kmr`, experimental) | `CC BY-SA 4.0` |
-| **Homam TTS v1 (Legacy)** | `Kurdish_TTS_v1` | VITS (Coqui TTS → ONNX) | `sherpa-onnx` (~35 MB) | Sorani (`ckb`) | `CC BY 4.0` |
+| **Homam TTS v1 (withdrawn)** | — | VITS | Weights withdrawn; replaced by v2.1 | Sorani (`ckb`) | — |
 
 ---
 
