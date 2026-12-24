@@ -27,7 +27,8 @@ https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 Third-Party Notices:
   - Individual training datasets retain their respective licenses (CC0 1.0,
-    CC BY 4.0, CC BY-SA 4.0, ODC-By 1.0) as detailed in README.md.
+    CC BY 4.0, CC BY-SA 4.0, ODC-By 1.0, research use (AsoSoft)) as
+    detailed in README.md.
   - The original dataset authors do not endorse this project or its applications.
   - Software runtime components (sherpa-onnx, k2/icefall/lhotse, ONNX Runtime,
     Coqui TTS) remain subject to their respective open-source licenses.
