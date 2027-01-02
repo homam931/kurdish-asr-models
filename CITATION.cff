@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these models, benchmarks, or architecture, please cite this repository as below."
+type: software
+title: "Homam Kurdish Voice: Offline Bilingual Central and Northern Kurdish ASR and TTS Models"
+authors:
+  - family-names: "Nazi"
+    given-names: "Ayoob"
+    orcid: "https://orcid.org/0000-0001-7431-8482"
+version: "3.2.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25483497"
+repository-code: "https://github.com/homam931/kurdish-asr-models"
+url: "https://github.com/homam931/kurdish-asr-models"
+license: "CC-BY-SA-4.0"
+keywords:
+  - kurdish
+  - sorani
+  - kurmanji
+  - badini
+  - speech-recognition
+  - text-to-speech
+  - offline-asr
+  - sherpa-onnx
+  - android
