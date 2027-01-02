@@ -63,16 +63,18 @@ The Homam model ran on a 4-thread CPU (`INT8`); the external baselines ran on an
 | `rzgar/whisper-large-v3-sorani-kurdish-ckb-v2` | GPU / FP16 | 3.1 GB | 27.65 / 4.51 | 48.20 / 12.36 |
 
 - **AsoSoft** is a cross-corpus test for ZF3.2: no AsoSoft recording was used in training, and its test sentences were removed from the base training pool. The set has 600 recordings but only 100 distinct sentences.
-- **FLEURS** is an in-domain held-out test: its `train` and `dev` splits were used in training, its `test` split was not. MMS-1B-all recognises letters more accurately on this set (lower CER).
+- **FLEURS** is an in-domain held-out test: its `train` and `dev` splits were used in training, its `test` split was not. MMS-1B-all has the lower CER on the full set because ZF3.2 writes numbers as words; on the 749 recordings without digits in the reference both have the same CER (7.0) and ZF3.2 has the lower WER (27.3 against 34.5).
 
 **Northern Kurdish (Kurmanji / Badini, Arabic-Kurdish script): WER / CER (%)**
 
 | Model | CV28 `kmr`, unseen speakers and sentences (`n=469`) | FLEURS-Kobani (`n=801`, in-domain) |
 | :--- | :---: | :---: |
-| **Homam ZF3.2 offline** | **27.91** / **7.77** | **39.91** / **15.08** |
-| **Homam ZF3.2 streaming** | 32.20 / 9.25 | 42.45 / 16.02 |
+| **Homam ZF3.2 offline** | **22.65** / **6.31** | **34.80** / **13.56** |
+| **Homam ZF3.2 streaming** | 27.14 / 7.85 | 37.43 / 14.54 |
 
 The `24,571` Common Voice training clips come from the broader `validated` pool, without the clips of `test.tsv`. Of the 4,675 test clips, 3,194 still share a speaker and 3,668 a sentence with the training clips, and 200 more were used as development data. We therefore report only the **469** clips that are free of all three effects.
+
+The Latin references are converted to Arabic script with the same rules as the training text. Earlier versions of this page and the Zenodo description of 3.2.0 used a slightly different converter for the references (the conjunction *û* and word-initial *r*), which gave higher error rates for the same outputs: 27.91 / 7.77 and 39.91 / 15.08 offline, 32.20 / 9.25 and 42.45 / 16.02 streaming.
 
 ### 3.2 Internal Development Sets (offline WER, %)
 
